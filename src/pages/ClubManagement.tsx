@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { publicOrigin } from '@/lib/publicOrigin';
 import { Header } from '@/components/Header';
 import { BottomNav } from '@/components/BottomNav';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -259,15 +260,8 @@ export default function ClubManagement() {
     await deleteStop(stopId);
   };
 
-  const getInviteBaseUrl = () => {
-    // Always generate a professional public link (avoid preview domains like "lovableproject").
-    // In local development we keep localhost so testing remains easy.
-    const hostname = window.location.hostname;
-    if (hostname === 'localhost' || hostname === '127.0.0.1') return window.location.origin;
-
-    // Use www to avoid SSL issues on some registrars/root-domain setups.
-    return 'https://www.topvolleymanager.com';
-  };
+  // Public website link (never the app's capacitor://localhost or a preview domain).
+  const getInviteBaseUrl = () => publicOrigin();
 
   // Generate a clean invitation link without query params.
   // We use a hash fragment so it works even if the hosting doesn't rewrite SPA routes like /inv/TOKEN.

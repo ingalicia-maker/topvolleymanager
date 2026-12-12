@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { publicOrigin } from '@/lib/publicOrigin';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import tvmLogo from '@/assets/logo-full.png';
@@ -326,7 +327,7 @@ export default function Auth() {
 
     setLoading(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: `${publicOrigin()}/reset-password`,
     });
 
     if (error) {
@@ -340,7 +341,7 @@ export default function Auth() {
 
   const resendSignupEmail = async () => {
     try {
-      const redirectUrl = `${window.location.origin}/auth/confirm?redirect=/`;
+      const redirectUrl = `${publicOrigin()}/auth/confirm?redirect=/`;
       const { error } = await supabase.auth.resend({
         type: 'signup',
         email: email.trim(),
@@ -473,7 +474,7 @@ export default function Auth() {
     try {
       localStorage.setItem('pending_signup_role', 'coach');
       localStorage.setItem('pending_invitation_code', invitationCode.toUpperCase());
-      const redirectUrl = `${window.location.origin}/auth/confirm?redirect=/`;
+      const redirectUrl = `${publicOrigin()}/auth/confirm?redirect=/`;
 
       const { error, data } = await withTimeout(
         supabase.auth.signUp({
@@ -563,7 +564,7 @@ export default function Auth() {
     try {
       localStorage.setItem('pending_signup_role', 'director');
 
-      const redirectUrl = `${window.location.origin}/auth/confirm?redirect=/`;
+      const redirectUrl = `${publicOrigin()}/auth/confirm?redirect=/`;
 
       const { error, data } = await withTimeout(
         supabase.auth.signUp({
