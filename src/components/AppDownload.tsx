@@ -56,13 +56,11 @@ export function AppDownload() {
               rel="noopener noreferrer"
               className="block rounded-lg transition-transform hover:scale-105"
             >
-              {/* Google's image has a built-in transparent margin: the negative margin evens out both badges */}
+              {/* Google's images have a transparent margin that differs in English: the negative margins even out both badges */}
               <img
                 src={`https://play.google.com/intl/en_us/badges/static/images/badges/${lang}_badge_web_generic.png`}
                 alt={t('landing.app.googlePlay')}
-                width={191}
-                height={74}
-                className="h-[74px] w-[191px] max-w-none -m-3"
+                className={`max-w-none ${lang === 'en' ? 'h-[74px] w-[191px] -m-3' : 'h-[65px] w-[168px] -my-[7.5px]'}`}
               />
             </a>
           </div>
