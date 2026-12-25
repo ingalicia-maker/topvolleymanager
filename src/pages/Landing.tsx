@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { CookieBanner } from '@/components/CookieBanner';
+import { AppDownload } from '@/components/AppDownload';
 import { BlogCarousel } from '@/components/BlogCarousel';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import {
@@ -199,6 +200,9 @@ export default function Landing() {
           </p>
         </div>
       </section>
+
+      {/* App Store / Google Play */}
+      <AppDownload />
 
       {/* Demo Section - Redesigned */}
       <section id="demo" className="py-20 px-4 bg-muted/30">

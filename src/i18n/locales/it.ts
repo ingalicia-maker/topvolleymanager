@@ -994,6 +994,12 @@ export default {
 
   // Landing Page
   landing: {
+    app: {
+      title: 'Ora disponibile come app per iOS e Android',
+      subtitle: 'Scarica gratis Top Volley Manager e gestisci la tua squadra direttamente dal telefono.',
+      appStore: 'Scarica su App Store',
+      googlePlay: 'Disponibile su Google Play',
+    },
     getStarted: 'Inizia gratis',
     hero: {
       badge: 'App mobile disponibile',
